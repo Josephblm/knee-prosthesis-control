@@ -1,5 +1,5 @@
 """
-Knee Prosthesis Control — v5 DeePC (Data-Enabled Predictive Control)
+Knee Prosthesis Control — DeePC (Data-Enabled Predictive Control)
 =====================================================================
 Author : Joseph Belamich — EPFL Mechanical Engineering / HKUST Exchange 2026-27
 GitHub : github.com/Josephblm/knee-prosthesis-control
@@ -51,6 +51,7 @@ Optimal hyperparameters
   T_data=6000, T_ini=8, N_p=50, Q=150000, R=0.01, λg=9, λy=60, N_nb=600
 """
 
+import os
 import numpy as np
 from scipy.linalg import lstsq, solve_discrete_are, expm
 import matplotlib
@@ -401,7 +402,7 @@ ax.set_ylabel('u (N·m)', fontsize=11); ax.set_title('Couple de commande (±8 N�
 ax.legend(fontsize=9); ax.grid(True, alpha=0.3); ax.set_xlim([tp[0], tp[-1]])
 
 plt.tight_layout()
-out = 'knee_v5_deepc.png'
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures', 'python', 'deepc_vs_mpc_vs_lqr.png')
 plt.savefig(out, dpi=150, bbox_inches='tight')
 print(f"\n  Graphique → {out}")
 plt.close()
